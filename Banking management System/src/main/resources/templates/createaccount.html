@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create Account</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-image: url('createAC.png');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Dark overlay */
+body::before{
+    content: "";
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.45);
+
+    backdrop-filter: blur(4px);
+
+    z-index: -1;
+}
+
+/* Top Title Bar */
+.title{
+
+    width: 100%;
+    height: 90px;
+
+    background: rgba(0,0,0,0.35);
+
+    backdrop-filter: blur(10px);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.title h1{
+    font-size: 36px;
+}
+
+/* Form Container */
+.form{
+
+    width: 100%;
+
+    min-height: calc(100vh - 90px);
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+}
+
+/* Form */
+form{
+
+    width: 420px;
+
+    padding: 40px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+
+    animation: fadeIn 1s ease;
+}
+
+/* Labels */
+label{
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    display: block;
+
+    margin-top: 15px;
+
+    margin-bottom: 8px;
+}
+
+/* Inputs */
+input,
+select{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.15);
+
+    color: white;
+
+    font-size: 16px;
+
+    margin-bottom: 15px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    transition: 0.3s ease;
+}
+
+/* Placeholder */
+input::placeholder{
+    color: rgba(255,255,255,0.7);
+}
+
+/* Focus */
+input:focus,
+select:focus{
+
+    transform: scale(1.03);
+
+    border: 1px solid #4facfe;
+
+    box-shadow: 0 0 15px rgba(79,172,254,0.6);
+}
+
+/* Dropdown */
+option{
+    color: black;
+}
+
+/* Account Number Box */
+.acc-box{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.15);
+
+    color: #00ffcc;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    margin-bottom: 15px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Buttons */
+button{
+
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 15px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: linear-gradient(135deg,#4facfe,#0044ff);
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Hover */
+button:hover{
+
+    transform: translateY(-3px) scale(1.02);
+
+    box-shadow: 0 8px 25px rgba(79,172,254,0.6);
+}
+
+/* Animation */
+@keyframes fadeIn{
+
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="title">
+    <h1>Create Account</h1>
+</div>
+
+<div class="form">
+
+<form action="/createAccount" method="POST" onsubmit="return validateForm()">
+
+   <label>Account Holder Name:</label>
+<input type="text"
+       id="accountHolderName"
+       name="accountHolderName"
+       required>
+
+<label>Account Type:</label>
+<select id="accountType"
+        name="accountType"
+        required>
+
+    <option value="">Select Account Type</option>
+    <option value="Savings">Savings</option>
+    <option value="Current">Current</option>
+    <option value="Fixed">Fixed</option>
+</select>
+
+<label>Address:</label>
+<input type="text" id="address" name="address" required>
+
+<label>Balance:</label>
+<input type="number" id="balance" name="balance" required>
+<label>PIN:</label>
+<input type="password" id="pin" name="pin" maxlength="4" required>
+
+<button type="submit">Create Account</button>
+    <button type="button"
+            onclick="window.location.href='/'">
+        Back to Home
+    </button>
+
+</form>
+
+</div>
+
+<script>
+
+function validateForm(){
+
+    let name =
+    document.getElementById("accountHolderName")
+    .value.trim();
+
+    let accountType =
+    document.getElementById("accountType")
+    .value;
+
+    let balance =
+    document.getElementById("balance")
+    .value.trim();
+
+    // Name Validation
+    if(name === ""){
+
+        alert("Please enter your name!");
+
+        return false;
+    }
+
+    // Only letters
+    if(!/^[A-Za-z ]+$/.test(name)){
+
+        alert("Name must contain only letters!");
+
+        return false;
+    }
+
+    // Account Type
+    if(accountType === ""){
+
+        alert("Please select account type!");
+
+        return false;
+    }
+
+    // Balance
+    if(balance === ""){
+
+        alert("Please enter balance!");
+
+        return false;
+    }
+
+    if(balance < 500){
+
+        alert("Minimum balance should be 500!");
+
+        return false;
+    }
+
+    alert("Confirm your details!");
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>

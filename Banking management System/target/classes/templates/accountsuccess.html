@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Account Created</title>
+
+<style>
+
+body{
+    margin:0;
+    padding:0;
+
+    font-family:'Poppins',sans-serif;
+
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background-image:url('index.jpg');
+    background-size:cover;
+    background-position:center;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.6);
+
+    backdrop-filter:blur(5px);
+
+    z-index:-1;
+}
+
+.box{
+
+    width:450px;
+
+    padding:40px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,0.12);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.2);
+
+    color:white;
+
+    text-align:center;
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+
+h1{
+    margin-bottom:25px;
+}
+
+.details{
+    text-align:left;
+
+    margin-top:20px;
+
+    line-height:2;
+}
+
+span{
+    font-weight:bold;
+    color:#4facfe;
+}
+
+button{
+
+    margin-top:30px;
+
+    width:100%;
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(135deg,#4facfe,#0044ff);
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+button:hover{
+    transform:scale(1.03);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Account Created Successfully</h1>
+
+    <div class="details">
+
+        <p>
+            Account Holder :
+            <span th:text="${account.accountHolderName}"></span>
+        </p>
+
+        <p>
+            Account Number :
+            <span th:text="${account.accountNumber}"></span>
+        </p>
+
+        <p>
+            Account Type :
+            <span th:text="${account.accountType}"></span>
+        </p>
+
+        <p>
+            Balance :
+            ₹ <span th:text="${account.balance}"></span>
+        </p>
+
+    </div>
+
+    <a href="/">
+        <button>Back To Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

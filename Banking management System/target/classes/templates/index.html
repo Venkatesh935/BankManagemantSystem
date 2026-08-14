@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Banking Dashboard</title>
+
+<style>
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    min-height: 100vh;
+
+    font-family: 'Poppins', sans-serif;
+
+    background-image: url('index.jpg');
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Dark Overlay */
+body::before{
+    content: "";
+
+    position: absolute;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0,0,0,0.55);
+
+    backdrop-filter: blur(5px);
+
+    z-index: -1;
+}
+
+/* Main Dashboard */
+.dashboard{
+
+    width: 90%;
+    max-width: 1250px;
+
+    background: rgba(255,255,255,0.10);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(15px);
+
+    border-radius: 25px;
+
+    padding: 40px;
+
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+
+    animation: fadeIn 1s ease;
+}
+
+/* Header */
+.header{
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 45px;
+
+    color: white;
+}
+
+.header h1{
+    font-size: 45px;
+}
+
+/* Logout Button */
+.logout-btn{
+
+    padding: 12px 28px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: crimson;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.logout-btn:hover{
+
+    transform: scale(1.05);
+
+    background: red;
+}
+
+/* Cards Container */
+.cards{
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 30px;
+
+    flex-wrap: wrap;
+
+    align-items: stretch;
+}
+
+/* Card */
+.card{
+
+    width: 250px;
+
+    min-height: 350px;
+
+    padding: 25px 20px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(10px);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    color: white;
+
+    text-align: center;
+
+    transition: 0.3s ease;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    animation: fadeIn 1s ease;
+}
+
+/* Hover */
+.card:hover{
+
+    transform: translateY(-8px) scale(1.03);
+
+    box-shadow: 0 10px 30px rgba(79,172,254,0.5);
+}
+
+/* Icon */
+.icon{
+
+    font-size: 60px;
+
+    margin-bottom: 20px;
+}
+
+/* Heading */
+.card h2{
+
+    font-size: 28px;
+
+    line-height: 1.3;
+
+    min-height: 75px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+/* Paragraph */
+.card p{
+
+    font-size: 18px;
+
+    line-height: 1.5;
+
+    min-height: 90px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+/* Button */
+.card button{
+
+    width: 100%;
+
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: linear-gradient(135deg,#4facfe,#0044ff);
+
+    color: white;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.card button:hover{
+
+    transform: scale(1.05);
+
+    box-shadow: 0 8px 25px rgba(79,172,254,0.7);
+}
+
+/* Links */
+a{
+    text-decoration: none;
+}
+
+/* Animation */
+@keyframes fadeIn{
+
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.welcome{
+    margin-top: 8px;
+
+    font-size: 18px;
+
+    color: #ffffff;
+
+    font-weight: 500;
+
+    letter-spacing: 0.5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Header -->
+    <div class="header">
+
+        <h1>🏦 Banking Dashboard</h1>
+		<p class="welcome">
+            Welcome,
+            <span th:text="${username}"></span>
+        </p>
+        <a href="/login">
+            <button class="logout-btn">Logout</button>
+        </a>
+
+    </div>
+   
+    <!-- Cards -->
+    <div class="cards">
+
+        <!-- Create Account -->
+        <div class="card">
+
+            <div class="icon">👤</div>
+
+            <h2>Create Account</h2>
+
+            <p>Create a new bank account easily.</p>
+
+            <a href="/create">
+                <button>Open</button>
+            </a>
+
+        </div>
+
+        <!-- Deposit -->
+        <div class="card">
+
+            <div class="icon">💰</div>
+
+            <h2>Deposit Money</h2>
+
+            <p>Add money to your account securely.</p>
+
+            <a href="/deposit">
+                <button>Open</button>
+            </a>
+
+        </div>
+
+        <!-- Withdraw -->
+        <div class="card">
+
+            <div class="icon">🏧</div>
+
+            <h2>Withdraw Money</h2>
+
+            <p>Withdraw money from your account.</p>
+
+            <a href="/withdraw">
+                <button>Open</button>
+            </a>
+
+        </div>
+
+        <!-- Balance -->
+        <div class="card">
+
+            <div class="icon">📊</div>
+
+            <h2>Check Balance</h2>
+
+            <p>View your account balance instantly.</p>
+
+            <a href="/balance">
+                <button>Open</button>
+            </a>
+
+        </div>
+         <h3>View Account Details</h3>
+
+<form action="/accountDetails" method="get">
+
+    <input type="text"
+           name="accountNumber"
+           placeholder="Enter Account Number"
+           required>
+
+    <button type="submit">
+        View Details
+    </button>
+
+</form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

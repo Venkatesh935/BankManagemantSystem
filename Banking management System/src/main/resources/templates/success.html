@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Account Created</title>
+
+<style>
+
+body{
+    font-family: Poppins;
+    background: #0f172a;
+    color: white;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    height:100vh;
+}
+
+.box{
+    width:450px;
+
+    background: rgba(255,255,255,0.1);
+
+    padding:40px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    backdrop-filter: blur(10px);
+}
+
+h1{
+    color:#4ade80;
+}
+
+p{
+    font-size:20px;
+    margin:15px 0;
+}
+
+button{
+    padding:12px 25px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Account Created Successfully</h1>
+
+<p><b>Name:</b> <span th:text="${account.accountHolderName}"></span></p>
+
+<p><b>Account Number:</b>
+<span th:text="${account.accountNumber}"></span></p>
+
+<p><b>Account Type:</b>
+<span th:text="${account.accountType}"></span></p>
+
+<p><b>Status:</b>
+<span th:text="${account.status}"></span></p>
+
+<p><b>Balance:</b>
+₹ <span th:text="${account.balance}"></span></p>
+
+<p><b>Address:</b>
+<span th:text="${account.address}"></span></p>
+
+<br>
+
+<button onclick="window.location.href='/'">
+Go To Dashboard
+</button>
+
+</div>
+
+</body>
+</html>
